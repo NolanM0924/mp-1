@@ -1,0 +1,45 @@
+/* Universal reset */
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Base page styling */
+body {
+    font-family: sans-serif;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    padding: 4vh 0;
+}
+
+/* Navigation layout */
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    padding: 2vh 0;
+}
+
+/* Main content spacing */
+main {
+    padding: 4vh 0;
+}
+
+/* Footer styling */
+footer {
+    text-align: center;
+    padding: 2vh 0;
+}
+
+/* Media queries */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
