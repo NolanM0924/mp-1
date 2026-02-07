@@ -29,24 +29,58 @@
 
 <!-- Main page content -->
 <main>
-    <!-- Projects section -->
     <h2>Projects</h2>
 
     <section>
         <h3>Sudoku Solver</h3>
-        <p>Developed a Sudoku solver in Java and implemented a recursive backtracking algorithm to find solutions efficiently. Used OOP principles such as encapsulation, inheritance, and polymorphism to find a solution.</p>
+        <p>
+            Developed a Sudoku solver in Java using a recursive backtracking algorithm.
+            Applied object-oriented principles including encapsulation, inheritance,
+            and polymorphism.
+        </p>
     </section>
 
     <section>
         <h3>Eight Puzzle</h3>
-        <p>Used Python to implement a state-space search algorithm for the Eight Puzzle, a 3x3 grid with 8 numbered tiles and one blank cell. Used heuristic methods and multiple searching algorithms.</p>
+        <p>
+            Implemented a state-space search solution for the Eight Puzzle in Python,
+            utilizing heuristic evaluation and multiple search strategies.
+        </p>
     </section>
+
+    <!-- Calculator section (MP1 requirement) -->
+    <section>
+        <h3>JavaScript Calculator</h3>
+
+        <form id="calc-form">
+            <label for="first-number">First Number</label>
+            <input type="text" id="first-number">
+
+            <label for="second-number">Second Number</label>
+            <input type="text" id="second-number">
+
+            <div class="calc-buttons">
+                <button type="button" id="btn-add">+</button>
+                <button type="button" id="btn-sub">-</button>
+                <button type="button" id="btn-mul">*</button>
+                <button type="button" id="btn-div">/</button>
+                <button type="button" id="btn-pow">**</button>
+                <button type="button" id="btn-clear">Clear</button>
+            </div>
+
+            <p id="output"></p>
+        </form>
+    </section>
+
+    <!-- External JavaScript -->
+    <script src="js/calculator.js"></script>
 </main>
 
 <!-- Page footer -->
 <footer>
-    <p>&copy; 2026 Nolan Mackie | <a href="#">Credits</a></p>
+    <p>&copy; 2026 Nolan Mackie | <a href="credits.html">Credits</a></p>
 </footer>
 
 </body>
 </html>
+

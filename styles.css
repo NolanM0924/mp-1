@@ -7,39 +7,95 @@
 /* Base page styling */
 body {
     font-family: sans-serif;
+
+    /* Wrapped/squeezed with margins on both sides, centered */
     width: 90%;
     margin: 0 auto;
+
+    /* Layout: header full width; nav + main side-by-side (desktop) */
+    display: flex;
+    flex-wrap: wrap;
 }
 
 /* Header styling */
 header {
-    text-align: center;
+    width: 100%;
+    text-align: left; /* >750px requirement */
     padding: 4vh 0;
 }
 
-/* Navigation layout */
+/* Nav styling (desktop default: vertical and <=30%) */
+nav {
+    width: 30%;
+}
+
 nav ul {
-    display: flex;
-    justify-content: space-around;
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
     padding: 2vh 0;
 }
 
-/* Main content spacing */
+nav a {
+    text-decoration: none;
+}
+
+/* Main styling (desktop default: <=70%) */
 main {
+    width: 70%;
+
+    /* Avoid bottom whitespace; keep content occupying screen */
+    min-height: 100vh;
+
     padding: 4vh 0;
+}
+
+/* Images responsive */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 /* Footer styling */
 footer {
+    width: 100%;
     text-align: center;
     padding: 2vh 0;
 }
+.calc-buttons {
+    display: flex;
+    gap: 1vh;
+    flex-wrap: wrap;
+    margin-top: 2vh;
+}
 
-/* Media queries */
-@media (max-width: 768px) {
+#output {
+    margin-top: 2vh;
+}
+/* Media queries (bottom, max-width only) */
+
+/* <=1000px: main becomes 100% */
+@media (max-width: 1000px) {
+    main {
+        width: 100%;
+    }
+}
+
+/* <=750px: nav becomes horizontal and 100%, header centers */
+@media (max-width: 750px) {
+    header {
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+    }
+
     nav ul {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
     }
 }
