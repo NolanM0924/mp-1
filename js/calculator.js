@@ -1,62 +1,51 @@
-const form = document.getElementById("calc-form");
+// Calculator logic (external JS, slide-faithful)
+
+// DOM references
 const first = document.getElementById("first-number");
 const second = document.getElementById("second-number");
 const output = document.getElementById("output");
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-});
-
-function getValues() {
-    const a = Number(first.value);
-    const b = Number(second.value);
-
-    if (Number.isNaN(a) || Number.isNaN(b)) {
-        return null;
-    }
-    return { a, b };
-}
-
-function display(result) {
+function addNums() {
+    const result = Number(first.value) + Number(second.value);
     output.innerHTML = String(result);
-    output.style.color = (typeof result === "number" && result < 0) ? "red" : "";
+    output.style.color = "";
 }
 
-document.getElementById("btn-add").addEventListener("click", () => {
-    const v = getValues();
-    if (v !== null) display(v.a + v.b);
-});
+function subNums() {
+    const result = Number(first.value) - Number(second.value);
+    output.innerHTML = String(result);
+    output.style.color = result < 0 ? "red" : "";
+}
 
-document.getElementById("btn-sub").addEventListener("click", () => {
-    const v = getValues();
-    if (v !== null) display(v.a - v.b);
-});
+function mulNums() {
+    const result = Number(first.value) * Number(second.value);
+    output.innerHTML = String(result);
+    output.style.color = "";
+}
 
-document.getElementById("btn-mul").addEventListener("click", () => {
-    const v = getValues();
-    if (v !== null) display(v.a * v.b);
-});
+function divNums() {
+    const result = Number(first.value) / Number(second.value);
+    output.innerHTML = String(result);
+    output.style.color = "";
+}
 
-document.getElementById("btn-div").addEventListener("click", () => {
-    const v = getValues();
-    if (v !== null) display(v.a / v.b);
-});
-
-document.getElementById("btn-pow").addEventListener("click", () => {
-    const v = getValues();
-    if (v === null || !Number.isInteger(v.b)) return;
-
+function powNums() {
     let result = 1;
-    for (let i = 0; i < Math.abs(v.b); i += 1) {
-        result *= v.a;
+    const base = Number(first.value);
+    const exp = Number(second.value);
+
+    for (let i = 0; i < exp; i += 1) {
+        result *= base;
     }
 
-    display(v.b < 0 ? 1 / result : result);
-});
+    output.innerHTML = String(result);
+    output.style.color = "";
+}
 
-document.getElementById("btn-clear").addEventListener("click", () => {
+function clearAll() {
     first.value = "";
     second.value = "";
     output.innerHTML = "";
     output.style.color = "";
-});
+}
+

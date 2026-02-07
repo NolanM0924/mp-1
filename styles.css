@@ -6,15 +6,19 @@
 
 /* Base page styling */
 body {
-    font-family: sans-serif;
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
 
-    /* Wrapped/squeezed with margins on both sides, centered */
+    /* Left/right whitespace */
     width: 90%;
     margin: 0 auto;
 
-    /* Layout: header full width; nav + main side-by-side (desktop) */
+    /* Layout */
     display: flex;
     flex-wrap: wrap;
+
+    /* Color */
+    background-color: #FFFFFA;
+    color: #080705;
 }
 
 /* Header styling */
@@ -24,9 +28,14 @@ header {
     padding: 4vh 0;
 }
 
-/* Nav styling (desktop default: vertical and <=30%) */
+/* Navigation (desktop: vertical, slightly narrower) */
 nav {
-    width: 30%;
+    width: 25%;
+    background-color: #40434E;
+    padding: 2vh 1vw;
+
+    /* WHITE SPACE BETWEEN SIDEBAR AND CONTENT */
+    border-right: 2vw solid #FFFFFA;
 }
 
 nav ul {
@@ -38,32 +47,56 @@ nav ul {
 }
 
 nav a {
-    text-decoration: none;
+    color: #FFFFFA;
+    text-decoration: underline;
 }
 
-/* Main styling (desktop default: <=70%) */
+/* Main content */
 main {
-    width: 70%;
-
-    /* Avoid bottom whitespace; keep content occupying screen */
+    width: 75%;
     min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
 
     padding: 4vh 0;
 }
 
-/* Images responsive */
+/* Headings */
+h2,
+h3 {
+    color: #702632;
+}
+
+/* Intro paragraph readability */
+.intro {
+    line-height: 1.6;
+    max-width: 70ch;
+}
+
+/* Images */
 img {
     max-width: 100%;
     height: auto;
     display: block;
 }
 
-/* Footer styling */
+/* Home image sizing */
+main img {
+    width: 40%;
+    align-self: center;
+}
+
+/* Footer */
 footer {
     width: 100%;
     text-align: center;
     padding: 2vh 0;
+    border-top: 0.2vh solid #40434E;
 }
+
+/* Calculator */
 .calc-buttons {
     display: flex;
     gap: 1vh;
@@ -71,19 +104,41 @@ footer {
     margin-top: 2vh;
 }
 
+.calc-buttons button {
+    background-color: #702632;
+    color: #FFFFFA;
+    border: none;
+    padding: 1.5vh 2vw;
+}
+
 #output {
     margin-top: 2vh;
 }
-/* Media queries (bottom, max-width only) */
 
-/* <=1000px: main becomes 100% */
+/* Section spacing */
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh;
+}
+
+/* Heading spacing */
+h3 {
+    margin-top: 2vh;
+}
+
+/* ========================= */
+/* Media queries (BOTTOM)    */
+/* ========================= */
+
+/* <=1000px: main full width */
 @media (max-width: 1000px) {
     main {
         width: 100%;
     }
 }
 
-/* <=750px: nav becomes horizontal and 100%, header centers */
+/* <=750px: nav horizontal, header centered */
 @media (max-width: 750px) {
     header {
         text-align: center;
@@ -91,6 +146,7 @@ footer {
 
     nav {
         width: 100%;
+        border-right: none; /* remove gap on mobile */
     }
 
     nav ul {

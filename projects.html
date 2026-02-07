@@ -34,9 +34,8 @@
     <section>
         <h3>Sudoku Solver</h3>
         <p>
-            Developed a Sudoku solver in Java using a recursive backtracking algorithm.
-            Applied object-oriented principles including encapsulation, inheritance,
-            and polymorphism.
+            Developed a Sudoku solver in Java using a recursive backtracking algorithm
+            and object-oriented design principles.
         </p>
     </section>
 
@@ -44,32 +43,30 @@
         <h3>Eight Puzzle</h3>
         <p>
             Implemented a state-space search solution for the Eight Puzzle in Python,
-            utilizing heuristic evaluation and multiple search strategies.
+            using heuristic evaluation and multiple search strategies.
         </p>
     </section>
 
-    <!-- Calculator section (MP1 requirement) -->
+    <!-- Calculator section -->
     <section>
         <h3>JavaScript Calculator</h3>
 
-        <form id="calc-form">
-            <label for="first-number">First Number</label>
-            <input type="text" id="first-number">
+        <label for="first-number">First Number</label>
+        <input type="text" id="first-number">
 
-            <label for="second-number">Second Number</label>
-            <input type="text" id="second-number">
+        <label for="second-number">Second Number</label>
+        <input type="text" id="second-number">
 
-            <div class="calc-buttons">
-                <button type="button" id="btn-add">+</button>
-                <button type="button" id="btn-sub">-</button>
-                <button type="button" id="btn-mul">*</button>
-                <button type="button" id="btn-div">/</button>
-                <button type="button" id="btn-pow">**</button>
-                <button type="button" id="btn-clear">Clear</button>
-            </div>
+        <div class="calc-buttons">
+            <button onclick="addNums()">+</button>
+            <button onclick="subNums()">-</button>
+            <button onclick="mulNums()">*</button>
+            <button onclick="divNums()">/</button>
+            <button onclick="powNums()">**</button>
+            <button onclick="clearAll()">Clear</button>
+        </div>
 
-            <p id="output"></p>
-        </form>
+        <p id="output"></p>
     </section>
 
     <!-- External JavaScript -->
@@ -83,4 +80,5 @@
 
 </body>
 </html>
+
 
